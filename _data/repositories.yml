@@ -1,13 +1,13 @@
 github_users:
   - sshourie
-  # - alshedivat
 
 github_repos:
+  - sshourie/EmailGenerator
+  - sshourie/Multimodal_Learning
+  - sshourie/Outfit_Compatibility
   - sshourie/ads-sentiment
   - sshourie/Folium_map
   - sshourie/DLA-using-R
   - sshourie/SCCM-hackathon
-  - sshourie/DLA-using-R
-  - sshourie/sshourie.github.io
   - sshourie/bestbuy
-  
+  - sshourie/sshourie.github.io

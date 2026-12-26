@@ -5,10 +5,9 @@ description: Project in collaboration with clinicians to address real-world prob
 img: assets/img/SCCM1.png
 importance: 1
 category: fun
-related_publications: #einstein1956investigations, einstein1950meaning
 ---
 
-This project was part of a [datathon](https://sccm.org/Research/Discovery-Research-Network/datascience/Datathon) with Society of Critical Care Medicine (SCCM), which involved coloration with clinicians and pharmacists to develop a data-driven model for care of critically ill patients using large health record databases.
+This project was part of a [datathon](https://sccm.org/Research/Discovery-Research-Network/datascience/Datathon) with Society of Critical Care Medicine (SCCM), which involved collaboration with clinicians and pharmacists to develop a data-driven model for care of critically ill patients using large health record databases.
 
 <div class="row">
     <div class="col-sm mt-3 mt-md-0">
@@ -22,7 +21,7 @@ This project was part of a [datathon](https://sccm.org/Research/Discovery-Resear
 
 #### Databases:
 
-We used two critical care databases:[ MIMIC-IV](https://physionet.org/content/mimiciv/2.2/) (Medical Information Mart for Intensive Care) database and the [eICU collborative research database. ](https://eicu-crd.mit.edu/about/eicu/)
+We used two critical care databases: [MIMIC-IV](https://physionet.org/content/mimiciv/2.2/) (Medical Information Mart for Intensive Care) database and the [eICU collaborative research database](https://eicu-crd.mit.edu/about/eicu/).
 
 #### BigQuery and Colab:
 

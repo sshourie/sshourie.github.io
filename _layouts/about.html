@@ -20,16 +20,14 @@ layout: default
               {% if page.profile.image_circular %}
                 {%- assign profile_image_class = "img-fluid z-depth-1 rounded-circle" -%}
               {% else %}
-                <!-- {%- assign profile_image_class = "img-fluid z-depth-1 rounded" -%} -->
-                {%- assign profile_image_class = "img-fluid height:400 rounded" -%}
+                {%- assign profile_image_class = "img-fluid z-depth-1 rounded profile-headshot" -%}
               {% endif %}
 
               {% include figure.html
               path=profile_image_path
               class=profile_image_class
-              alt=page.profile.image
-              cache_bust=true
-              height='300px' -%}
+              alt="Suraj Shourie headshot"
+              cache_bust=true -%}
             {% endif -%}
             {%- if page.profile.address %}
             <div class="address">
@@ -43,56 +41,94 @@ layout: default
             {{ content }}
           </div>
 
-        <!-- Past Employers: -->
-        {%- if page.Employers %}
-          <hr class="bold"/>
-          <hr class="hidden" />
-            <h5> I have worked with these amazing folks: </h5>
-            <hr class="hidden" />
-          <div class="row h-75">
-            <div class="col-sm ml-2 mr-2">
-                {% include figure.html path="assets/img/BBDO.png" title="BBDO" class="img-fluid rounded z-depth-1" href="https://bbdoatl.com/" height="140px" %}
+          <!-- Past Employers -->
+          {%- if page.Employers %}
+          <section class="about-section employers-section" aria-labelledby="employers-heading">
+            <h5 id="employers-heading" class="section-heading">I have worked with these amazing folks:</h5>
+            <div class="employer-grid">
+              <a class="employer-card" href="https://www.webstaurantstore.com/" target="_blank" rel="noopener noreferrer" title="WebstaurantStore">
+                <div class="employer-logo-wrap">
+                  <img src="{{ 'assets/img/WebstaurantStore.png' | relative_url }}" alt="WebstaurantStore" class="employer-logo" />
+                </div>
+                <span class="employer-name">WebstaurantStore</span>
+              </a>
+              <a class="employer-card" href="https://bbdoatl.com/" target="_blank" rel="noopener noreferrer" title="BBDO Atlanta">
+                <div class="employer-logo-wrap">
+                  <img src="{{ 'assets/img/BBDO.png' | relative_url }}" alt="BBDO" class="employer-logo" />
+                </div>
+                <span class="employer-name">BBDO</span>
+              </a>
+              <a class="employer-card" href="https://www.goldmansachs.com/worldwide/india/careers/bengaluru-office/" target="_blank" rel="noopener noreferrer" title="Goldman Sachs">
+                <div class="employer-logo-wrap">
+                  <img src="{{ 'assets/img/GoldmanSachs.png' | relative_url }}" alt="Goldman Sachs" class="employer-logo" />
+                </div>
+                <span class="employer-name">Goldman Sachs</span>
+              </a>
+              <a class="employer-card" href="https://www.linedata.com/" target="_blank" rel="noopener noreferrer" title="Linedata">
+                <div class="employer-logo-wrap">
+                  <img src="{{ 'assets/img/LineData.jpg' | relative_url }}" alt="Linedata" class="employer-logo" />
+                </div>
+                <span class="employer-name">Linedata</span>
+              </a>
+              <a class="employer-card" href="https://www2.deloitte.com/in/en.html" target="_blank" rel="noopener noreferrer" title="Deloitte">
+                <div class="employer-logo-wrap">
+                  <img src="{{ 'assets/img/Delloite.webp' | relative_url }}" alt="Deloitte" class="employer-logo" />
+                </div>
+                <span class="employer-name">Deloitte</span>
+              </a>
             </div>
-            <div class="col-sm ml-2 mr-2">
-              {% include figure.html path="assets/img/GoldmanSachs.png" title="GoldmanSachs" class="img-fluid rounded z-depth-1" href="https://www.goldmansachs.com/worldwide/india/careers/bengaluru-office/"  %}
-            </div>
-            <div class="col-sm ml-2 mr-2">
-              {% include figure.html path="assets/img/LineData.jpg" title="Linedata" class="img-fluid rounded z-depth-1" href="https://www.linedata.com/"  %}
-            </div>
-            <div class="col-sm ml-2 mr-2">
-              {% include figure.html path="assets/img/Delloite.webp" title="Deloitte" class="img-fluid rounded z-depth-1" href="https://www2.deloitte.com/in/en.html"  %}
-            </div>
-          </div>
-        {%- endif %}
-          
-        <!-- Skills: -->
-          {%- if page.skills %}
-          <hr class="bold"/>
-            <hr class="hidden" />
-            <div class="links">
-              <h5> Programming Languages: </h5>
-              <hr class="hidden" />
-              {%- for lang in page.languages -%}
-                  <span class="skill_btn">{{ lang }}</span>
-              {%- endfor %}
-              <hr class="hidden" /> <hr class="hidden" />
-              <h5> Machine Learning: </h5>              
-              <hr class="hidden" />
-                {%- for lang in page.ML -%}
-                  <span class="skill_btn">{{ lang }}</span>
-                {%- endfor %}
-              <hr class="hidden" /> <hr class="hidden" />
-              <h5> Visualizations: </h5>
-              <hr class="hidden" />
-                {%- for viz in page.Viz -%}
-                  <span class="skill_btn">{{ viz }}</span>
-                {%- endfor %}
-              <hr class="hidden" /> 
-            </div>
-            <br>
-            <hr class="bold"/>
+          </section>
           {%- endif %}
-          
+
+          <!-- Skills -->
+          {%- if page.skills %}
+          <section class="about-section skills-section" aria-labelledby="skills-heading">
+            <h5 id="skills-heading" class="section-heading sr-only">Skills</h5>
+            {%- if page.languages %}
+            <div class="skill-group">
+              <h5 class="skill-group-title">Programming Languages</h5>
+              <div class="skill-list">
+                {%- for lang in page.languages -%}
+                  <span class="skill_btn">{{ lang }}</span>
+                {%- endfor %}
+              </div>
+            </div>
+            {%- endif %}
+
+            {%- if page.ml_ai %}
+            <div class="skill-group">
+              <h5 class="skill-group-title">Machine Learning &amp; AI</h5>
+              <div class="skill-list">
+                {%- for item in page.ml_ai -%}
+                  <span class="skill_btn">{{ item }}</span>
+                {%- endfor %}
+              </div>
+            </div>
+            {%- endif %}
+
+            {%- if page.experimentation_cloud %}
+            <div class="skill-group">
+              <h5 class="skill-group-title">Experimentation, Statistics &amp; Cloud</h5>
+              <div class="skill-list">
+                {%- for item in page.experimentation_cloud -%}
+                  <span class="skill_btn">{{ item }}</span>
+                {%- endfor %}
+              </div>
+            </div>
+            {%- endif %}
+
+            {%- if page.viz %}
+            <div class="skill-group">
+              <h5 class="skill-group-title">Visualization &amp; BI</h5>
+              <div class="skill-list">
+                {%- for item in page.viz -%}
+                  <span class="skill_btn">{{ item }}</span>
+                {%- endfor %}
+              </div>
+            </div>
+            {%- endif %}
+          </section>
+          {%- endif %}
 
           <!-- News -->
           {% if page.news and site.announcements.enabled -%}
@@ -114,7 +150,7 @@ layout: default
 
           <!-- Social -->
           {%- if page.social %}
-            <div class="social">
+            <div class="social about-social">
               <div class="contact-icons">
                 {% include social.html %}
               </div>
@@ -122,7 +158,6 @@ layout: default
               <div class="contact-note">
                 {{ site.contact_note }}
               </div>
-
             </div>
           {%- endif %}
         </article>

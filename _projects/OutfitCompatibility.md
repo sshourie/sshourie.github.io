@@ -25,7 +25,7 @@ We recreated the two existing architectures and compare their performance on two
 2. Compatibility prediction: estimating compatibility of different items grouped as an outfit
 
 
-You can read our full report in the [github repository](https://github.com/sshourie/Multimodal_Learning/tree/main), but to be brief we used two different methods involving GNNs to create embeddings. A GNN learns a target node’s representation by propagating the neighbouring information in an iterative manner thus ensuring similarity of representation of items linked closely: 
+You can read our full report in the [github repository](https://github.com/sshourie/Outfit_Compatibility), but to be brief we used two different methods involving GNNs to create embeddings. A GNN learns a target node’s representation by propagating the neighbouring information in an iterative manner thus ensuring similarity of representation of items linked closely: 
 1. The first approach called Node-wise Graph Neural Network (NGNN) improves on GNN by eschewing parameter sharing to capture item characteristics better. It uses the category of the item as a mainstay in message propagation by using weighted edges based on the category of nodes and also using category-specific item representation. Finally, it uses an attention mechanism to score the outfit.
 2. The second approach, HGNN (Hypergraph-GNN), uses hyperedges to denote each outfit. A hypergraph is a generalization of a graph in which an edge can join any number of nodes. Using this approach, theoretically, captures more complex interactions between each item in an outfit leading to key features being captured accurately in the embeddings.
 
@@ -35,5 +35,5 @@ You can read our full report in the [github repository](https://github.com/sshou
     </div>
 </div>
 <div class="caption">
-    During the training process for each outfit, we generate embeddings for each items in an outfit using Inception V3 model. Create an outfit graph neural network (GNN) and update item embeddings. Finally we use an attention layer to calculate compatibility score. The loss is caluclated as outfit score vs negative outfit score which is then used to update the network in the backpropogation step.
+    During the training process for each outfit, we generate embeddings for each item in an outfit using an Inception V3 model, create an outfit graph neural network (GNN) to update item embeddings, and apply an attention layer to calculate the compatibility score. The loss is calculated as outfit score vs. negative outfit score, which is then used to update the network in the backpropagation step.
 </div>

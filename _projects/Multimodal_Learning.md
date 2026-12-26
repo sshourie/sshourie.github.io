@@ -18,7 +18,7 @@ category: projects
 
 This project was done as part of the course [CS 7643 Deep Learning](https://www.cc.gatech.edu/classes/AY2023/cs7643_spring/) at Georgia Tech.
 
-We investigated different multi-modal deep learning architectures with a focus on bridging performance gap in classification in English language vs non-English (Hindi in our study) lanugage tasks. 
+We investigated different multi-modal deep learning architectures with a focus on bridging performance gap in classification in English language vs non-English (Hindi in our study) language tasks. 
 The term multi-modal here means that we used both textual and image based inputs (modes) while training our classification model.
 
 Our aim was to:
