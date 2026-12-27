@@ -7,7 +7,7 @@ Personal Data Science & Machine Learning portfolio hosted on GitHub Pages at **[
 - **Responsive Light & Dark Theme**: Clean profile page with optimized headshot, equal-height employer showcase (WebstaurantStore, BBDO, Goldman Sachs, Linedata, Deloitte), and flex-wrapped skill badges.
 - **Featured DS/ML Case Studies (`/projects/`)**: Public-safe architectural summaries of recent search/recommendations, Bayesian geo-experimentation, and customer analytics work alongside Georgia Tech and open-source projects.
 - **Inline + Downloadable Resume (`/cv/`)**: Embeds the US Letter 1-page PDF (`assets/pdf/Suraj_Shourie_Resume.pdf`) with a prominent open/download button and mobile fallback.
-- **Privacy-First Analytics & SEO**: Pre-wired for free, cookie-free **Cloudflare Web Analytics** (`_config.yml`), Open Graph, and Schema.org metadata.
+- **Privacy-First Analytics & SEO**: Configured with free, cookie-free **Cloudflare Web Analytics** (`_config.yml`), Open Graph, and Schema.org metadata.
 - **Automated Verification (`scripts/`)**: Static link/asset/SEO/typo auditor plus a 30-combination headless Chrome check across Desktop, Tablet, and Mobile in Light and Dark modes.
 
 ## Repository Structure

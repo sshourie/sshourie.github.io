@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Headless Chrome (CDP) cross-viewport & light/dark visual verification for _site/."""
 
+import argparse
 import base64
 import functools
 import hashlib
@@ -20,11 +21,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SITE_DIR = REPO_ROOT / "_site"
-SCREENSHOT_DIR = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "1ba35e95-30b7-420c-9c1b-505b1c05053d/site_screenshots"
-)
+DEFAULT_SITE_DIR = REPO_ROOT / "_site"
+DEFAULT_SCREENSHOT_DIR = Path(tempfile.gettempdir()) / "site_screenshots"
 
 ROUTES = [
     "/",
@@ -205,13 +203,25 @@ def find_free_port() -> int:
         return s.getsockname()[1]
 
 
-def main() -> int:
-    if not SITE_DIR.exists():
-        print(f"ERROR: {SITE_DIR} does not exist. Run Jekyll build first.")
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Headless Chrome verification for built Jekyll site.")
+    parser.add_argument("--site-dir", type=Path, default=DEFAULT_SITE_DIR, help="Path to built _site directory")
+    parser.add_argument(
+        "--screenshots-dir",
+        type=Path,
+        default=DEFAULT_SCREENSHOT_DIR,
+        help="Directory to write verification screenshots",
+    )
+    args = parser.parse_args(argv)
+    site_dir = args.site_dir.resolve()
+    screenshot_dir = args.screenshots_dir.resolve()
+
+    if not site_dir.exists():
+        print(f"ERROR: {site_dir} does not exist. Run Jekyll build first.")
         return 1
 
-    SCREENSHOT_DIR.mkdir(parents=True, exist_ok=True)
-    http_server_obj, http_port = start_http_server(SITE_DIR)
+    screenshot_dir.mkdir(parents=True, exist_ok=True)
+    http_server_obj, http_port = start_http_server(site_dir)
     base_url = f"http://127.0.0.1:{http_port}"
 
     # Verify PDF directly via HTTP 200
@@ -421,7 +431,7 @@ def main() -> int:
                                 "Page.captureScreenshot",
                                 {"format": "png", "captureBeyondViewport": True},
                             )
-                            shot_path = SCREENSHOT_DIR / shot_name
+                            shot_path = screenshot_dir / shot_name
                             shot_path.write_bytes(base64.b64decode(shot["data"]))
                             screenshots_saved.append(str(shot_path))
 

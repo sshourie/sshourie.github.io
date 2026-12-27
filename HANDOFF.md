@@ -62,5 +62,5 @@ Before pushing any layout, CSS, or asset change, also run `python3 scripts/verif
 
 ## 6. Next Actions
 
-1. Once Suraj shares the Cloudflare Web Analytics token, set `cloudflare_analytics_token` in `_config.yml`, re-run `JEKYLL_ENV=production bundle exec jekyll build` + `python3 scripts/verify_site.py --site-dir _site`, commit, and push to PR #2.
+1. After PR #2 merges and GitHub Actions finishes deploying, open `https://sshourie.github.io` and confirm live beacons appear in the Cloudflare Web Analytics dashboard.
 2. Update this `HANDOFF.md` after merging PR #2 or adding new site sections.

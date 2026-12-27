@@ -231,8 +231,14 @@ def check_cloudflare_conditional_render() -> list[str]:
     return errors
 
 
-def main() -> int:
-    errors = check_site(SITE_DIR)
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Static HTML, asset, SEO, and analytics verification for _site/.")
+    parser.add_argument("--site-dir", type=Path, default=SITE_DIR, help="Path to built _site directory")
+    args = parser.parse_args(argv)
+
+    errors = check_site(args.site_dir.resolve())
     errors.extend(check_cloudflare_conditional_render())
     if errors:
         print("\nFAILURES DETECTED:")
