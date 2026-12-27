@@ -10,8 +10,8 @@ category: projects
 This project was part of a Data Science competition sponsored by Best Buy. Our team finished second.
 
 #### Project Aim:
-* Best Buy stocks hundered of slow-selling SKUs that put a constraint on working capital and sales are difficult to predict.
-* Project's aim is to build an accurate and fast forecasting model specifically for slow-selling SKUs
+* Best Buy stocks hundreds of slow-selling SKUs that put a constraint on working capital and whose sales are difficult to predict.
+* The project's aim is to build an accurate and fast forecasting model specifically for slow-selling SKUs.
 
 #### Approach:
 1. First step of our approach was data cleaning and exploration for which we used Tableau, Excel, and Python

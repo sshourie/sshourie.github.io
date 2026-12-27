@@ -1,9 +1,14 @@
 {%- assign img_path = include.path | remove: ".jpg" | remove: ".jpeg" | remove: ".png" | remove: ".tiff" -%}
+{%- assign img_ext = include.path | split: "." | last | downcase -%}
+{%- assign is_raster_convertible = false -%}
+{%- if img_ext == "jpg" or img_ext == "jpeg" or img_ext == "png" or img_ext == "tiff" -%}
+  {%- assign is_raster_convertible = true -%}
+{%- endif -%}
 
 <figure>
-
+  {% if include.href %}<a href="{{ include.href }}"{% if include.href contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{% endif %}
   <picture>
-    {% if site.imagemagick.enabled %}
+    {% if site.imagemagick.enabled and is_raster_convertible %}
     {% for i in site.imagemagick.widths -%}
       <source
         class="responsive-img-srcset"
@@ -14,7 +19,6 @@
     {% endif %}
 
     <!-- Fallback to the original file -->
-    {% if include.href %}<a href="{{include.href}}">{% endif %}
     <img
       src="{% if include.cache_bust %}{{ include.path | relative_url | bust_file_cache }}{% else %}{{ include.path | relative_url }}{% endif %}"
       {% if include.class %}class="{{ include.class }}"{% endif %}
@@ -29,8 +33,8 @@
       {% if include.zoomable %}data-zoomable{% endif %}
       onerror="this.onerror=null; $('.responsive-img-srcset').remove();"
     />
-    {% if include.href %}</a>{% endif %}
   </picture>
+  {% if include.href %}</a>{% endif %}
 
   {%- if include.caption -%}<figcaption class="caption">{{ include.caption }}</figcaption>{%- endif %}
 
