@@ -80,6 +80,7 @@ def check_site(site_dir: Path) -> list[str]:
 
     checked_links = 0
     checked_pages = 0
+    cf_active = _cloudflare_enabled_in_config()
 
     for html_path in html_files:
         rel_page = html_path.relative_to(site_dir)
@@ -148,9 +149,13 @@ def check_site(site_dir: Path) -> list[str]:
                 if not target.exists():
                     errors.append(f"[BROKEN SRCSET] {rel_page}: srcset='{url_part}' -> missing")
 
-        # 5. Default build should NOT include Cloudflare beacon when token is empty
-        if "static.cloudflareinsights.com/beacon.min.js" in raw_html:
-            errors.append(f"[ANALYTICS] Cloudflare beacon should not render when token is empty ({rel_page})")
+        # 5. Verify Cloudflare beacon matches _config.yml state (present iff enabled + non-empty token)
+        if soup.find("html") and soup.find("body"):
+            has_beacon = "static.cloudflareinsights.com/beacon.min.js" in raw_html
+            if cf_active and not has_beacon:
+                errors.append(f"[ANALYTICS] Cloudflare beacon missing when token is configured ({rel_page})")
+            elif not cf_active and has_beacon:
+                errors.append(f"[ANALYTICS] Cloudflare beacon should not render when token is empty ({rel_page})")
 
     # 6. Required files exist in _site
     required_files = [
@@ -176,40 +181,51 @@ def check_site(site_dir: Path) -> list[str]:
     return errors
 
 
+def _cloudflare_enabled_in_config() -> bool:
+    import yaml
+
+    cfg = yaml.safe_load((REPO_ROOT / "_config.yml").read_text(encoding="utf-8")) or {}
+    return bool(cfg.get("enable_cloudflare_analytics")) and bool(str(cfg.get("cloudflare_analytics_token") or "").strip())
+
+
 def check_cloudflare_conditional_render() -> list[str]:
-    """Verify Cloudflare Web Analytics renders cleanly when a non-empty token is provided."""
+    """Verify Cloudflare Web Analytics omits beacon when empty and renders cleanly when token is set."""
     errors: list[str] = []
     dummy_token = "cf_verify_dummy_token_1234567890"
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp_path = Path(tmpdir)
-        override_cfg = tmp_path / "cf_override.yml"
-        override_cfg.write_text(
-            f'enable_cloudflare_analytics: true\ncloudflare_analytics_token: "{dummy_token}"\nimagemagick:\n  enabled: false\n',
-            encoding="utf-8",
-        )
-        dest_dir = tmp_path / "_site_cf"
-        cmd = [
-            "bundle",
-            "exec",
-            "jekyll",
-            "build",
-            "--config",
-            f"_config.yml,{override_cfg}",
-            "--destination",
-            str(dest_dir),
-        ]
-        env = os.environ.copy()
-        env["JEKYLL_ENV"] = "production"
-        proc = subprocess.run(cmd, cwd=REPO_ROOT, env=env, capture_output=True, text=True)
-        if proc.returncode != 0:
-            errors.append(f"[ANALYTICS TEST] Temp Jekyll build failed: {proc.stderr[-500:]}")
-            return errors
+        for label, tok, expect_present in (("empty", "", False), ("populated", dummy_token, True)):
+            override_cfg = tmp_path / f"cf_{label}.yml"
+            override_cfg.write_text(
+                f'enable_cloudflare_analytics: true\ncloudflare_analytics_token: "{tok}"\nimagemagick:\n  enabled: false\n',
+                encoding="utf-8",
+            )
+            dest_dir = tmp_path / f"_site_cf_{label}"
+            cmd = [
+                "bundle",
+                "exec",
+                "jekyll",
+                "build",
+                "--config",
+                f"_config.yml,{override_cfg}",
+                "--destination",
+                str(dest_dir),
+            ]
+            env = os.environ.copy()
+            env["JEKYLL_ENV"] = "production"
+            proc = subprocess.run(cmd, cwd=REPO_ROOT, env=env, capture_output=True, text=True)
+            if proc.returncode != 0:
+                errors.append(f"[ANALYTICS TEST] Temp Jekyll build ({label}) failed: {proc.stderr[-500:]}")
+                return errors
 
-        index_html = (dest_dir / "index.html").read_text(encoding="utf-8", errors="replace")
-        if "https://static.cloudflareinsights.com/beacon.min.js" not in index_html:
-            errors.append("[ANALYTICS TEST] Cloudflare beacon script URL not rendered when token is set")
-        if dummy_token not in index_html:
-            errors.append("[ANALYTICS TEST] Cloudflare token not injected into data-cf-beacon when token is set")
+            index_html = (dest_dir / "index.html").read_text(encoding="utf-8", errors="replace")
+            has_beacon = "https://static.cloudflareinsights.com/beacon.min.js" in index_html
+            if expect_present and not has_beacon:
+                errors.append("[ANALYTICS TEST] Cloudflare beacon script URL not rendered when token is set")
+            if expect_present and dummy_token not in index_html:
+                errors.append("[ANALYTICS TEST] Cloudflare token not injected into data-cf-beacon when token is set")
+            if not expect_present and has_beacon:
+                errors.append("[ANALYTICS TEST] Cloudflare beacon rendered despite empty token")
         if not errors:
             print("Cloudflare Web Analytics conditional render check: PASS (omitted when empty, rendered cleanly when token set).")
     return errors

@@ -11,10 +11,10 @@ Concise operational brief for any future AI coding agent resuming work in this r
   - Fixed broken assets/typos (`Spotify_Playlist.md` image, removed missing `background.png` 404, fixed `about.md` & project typos, deduplicated `_data/repositories.yml`).
   - Security & HTML5 fixes: removed deprecated/compromised `polyfill.io` in `_includes/scripts/mathjax.html`, fixed `<picture><a>` nesting and WebP extension guard in `_includes/figure.html`.
   - Optimized headshot (`assets/img/headshot.jpg`, 800×1200, 81.2 KB), added Wikimedia WebstaurantStore logo in uniform `.employer-grid`, rebuilt `.skill_btn` with flex wrapping, added 3 public-safe `work` case studies (`Search_and_Recommendations.md`, `Marketing_Experimentation_and_Pricing.md`, `Customer_Analytics_and_Forecasting.md`), and removed leftover demo posts/pages/media.
-  - Wired Cloudflare Web Analytics (`_config.yml`, `_includes/scripts/analytics.html`, `docs/cloudflare-analytics-setup.md`).
+  - Wired and activated Cloudflare Web Analytics (`_config.yml`, `_includes/scripts/analytics.html`, `docs/cloudflare-analytics-setup.md`).
   - Added automated verification scripts (`scripts/verify_site.py`, `scripts/verify_browser.py`) — all 18 pages, 384 local links/assets, and 30 route × viewport × theme checks pass.
 - **Pending Next Work**:
-  - Paste Suraj's 32-character Cloudflare Web Analytics token into `cloudflare_analytics_token` in `_config.yml` and re-verify beacon output.
+  - After PR #2 merges, verify live Cloudflare Web Analytics events in the Cloudflare dashboard.
   - Optional: replace external third-party Vercel card SVGs on `/repositories/` with native cards (see Gotchas).
 
 ## 2. Start-Here Verification Protocol (Run Before Editing)
