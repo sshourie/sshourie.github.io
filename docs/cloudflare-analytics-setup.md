@@ -43,6 +43,8 @@ cloudflare_analytics_token: "YOUR_32_CHAR_TOKEN_HERE"
 1. Commit and push the updated `_config.yml` to your default branch so GitHub Actions rebuilds and deploys the site.
 2. Visit `https://sshourie.github.io` in your browser (with any ad-blocker briefly paused if testing locally).
 3. Open **DevTools → Network** and confirm a request to `beacon.min.js` / `cloudflareinsights.com` returns HTTP `200`.
-4. Within a few minutes, pageviews, referrers, countries, and Core Web Vitals will appear in your Cloudflare Web Analytics dashboard.
+4. Within a few minutes, view pageviews, referrers, countries, and Core Web Vitals under **Analytics & Logs → Web Analytics → `sshourie.github.io`**.
 
+> **Important:** Do **not** check **Dashboards → Traffic Overview** — that page only tracks Cloudflare-proxied DNS/CDN traffic and will always show `0 requests` for GitHub Pages sites. Also note that ad blockers (uBlock Origin, Brave Shields, Safari Content Blockers) can block `beacon.min.js` during self-testing; test in an Incognito window with ad-blocking off.
+>
 > **Note:** As long as `cloudflare_analytics_token` is empty (`""`), the site omits the analytics script completely — no broken requests or console errors.
