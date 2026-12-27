@@ -48,7 +48,7 @@ Before pushing any layout, CSS, or asset change, also run `python3 scripts/verif
 | `_projects/*.md` | Work case studies and academic/personal projects |
 | `_sass/_custom.scss` | Responsive layout, flex skill pills, employer grid, Light/Dark styling |
 | `_includes/scripts/analytics.html` | Conditional Cloudflare Web Analytics (plus GA4/Cronitor) snippet |
-| `.github/workflows/deploy.yml` | CI build (Ruby 3.2.2 + ImageMagick) and GitHub Pages deployment |
+| `.github/workflows/deploy.yml` | CI build (Ruby 3.2 + ImageMagick) and GitHub Pages deployment |
 | `scripts/verify_site.py` | Static HTML, local link/asset, SEO, forbidden-string, and analytics gate |
 | `scripts/verify_browser.py` | Headless Chrome 30-combo viewport/theme/overflow/overlap/console gate |
 
